@@ -222,6 +222,45 @@ During the transformation, the program analyzes the parsed BNF language and gene
 - 'runway' elements are transformed into GeoJSON Feature objects with LineString geometry, representing the path of the runway.
 - 'gate' elements are transformed into GeoJSON Feature objects with Point geometry, representing the location of the gate.
 
+## 3. Exapmle of use
+First, you need to write a correctly written text. You can refer to the BNF (Backus-Naur Form) given above to help you. For this example, I will use the following string:
+```Example string
+country "sanmarion" {
+    city "sanmarino" {
+        airport "sanmarinoairport" {
+            building "pickup" {
+                box ( point ( 3 , 5 ) , point ( 8 , 9 ) )
+            }
+            building "dropoff" {
+                box ( point ( 1 , 1 ) , point ( 2 , 2 ) )
+            }
+            building "checkin" {
+                box ( point ( 3 , 3 ) , point ( 4 , 4 ) )
+            }
+            building "store" {
+                box ( point ( 6 , 3 ) , point ( 8 , 4 ) )
+            }
+            terminal "terminalS" {
+                gate "Aone" {
+                    circle ( point ( 1 , 1 ) , 0.5 )
+                }
+                gate "Atwo" {
+                    circle ( point ( 1 , 1 ) , 0.5 )
+                }
+            }
+        }
+    }
+}
+```
+Once you have written your string of objects representing airplanes and the airport you want to be shown on a map, put the string into the variable named "inputString," which is located in the main function of the program. Simply replace the string already inputted there with your own.
+![image](https://github.com/SloAir/repo-gamma/assets/131044949/59f7cdc4-ecbd-4d73-87d3-acde52c69ab0)
+
+After that, build and run the program. The program will output whether the string is correctly written. If it is, it will also output a string in GeoJSON format. You can then copy this string and paste it into a website that can display the objects on a map, similar to the one shown in the image.
+![image](https://github.com/SloAir/repo-gamma/assets/131044949/2cf8e8ec-d11f-4b5a-adc1-0c8796e428fd)
+
+
+
+
 ## Definitions and Acronyms:
 - BNF: Backus-Naur Form, a notation used to describe the syntax of programming languages or other formal grammars.
 - GeoJSON: A format for encoding geographical data structures based on the JavaScript Object Notation (JSON) format.
